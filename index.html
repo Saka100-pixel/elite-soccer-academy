@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Elite Soccer Academy Zambia — Building Africa's Next Champions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink:#0A0A0A; --forest:#0D4A1F; --canopy:#1A6B2E; --moss:#2D9E52;
+  --gold:#C9A84C; --amber:#E8C96A; --parchment:#F5EDD8; --fog:#F0EDE6;
+  --ash:#8C8880; --white:#FEFEFE;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --mono:'DM Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:var(--sans);background:var(--ink);color:var(--white);overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+.cursor{position:fixed;pointer-events:none;z-index:9999;width:10px;height:10px;background:var(--gold);border-radius:50%;transform:translate(-50%,-50%);transition:width .2s,height .2s;mix-blend-mode:difference;}
+.cursor-ring{position:fixed;pointer-events:none;z-index:9998;width:36px;height:36px;border:1px solid rgba(201,168,76,.5);border-radius:50%;transform:translate(-50%,-50%);transition:all .12s ease;}
+@media(hover:none){.cursor,.cursor-ring{display:none;}body{cursor:auto;}}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:600;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:72px;transition:background .4s,height .3s,border-color .4s;border-bottom:1px solid transparent;}
+#nav.scrolled{background:rgba(10,10,10,.95);backdrop-filter:blur(16px);height:60px;border-bottom-color:rgba(201,168,76,.18);}
+.nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-crest{width:40px;height:40px;background:var(--forest);border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:background .2s;}
+.nav-brand:hover .nav-crest{background:var(--gold);}
+.nav-name{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--white);line-height:1.1;}
+.nav-name small{display:block;font-family:var(--mono);font-size:9px;color:var(--gold);letter-spacing:.22em;font-weight:400;}
+.nav-menu{display:flex;align-items:center;gap:2.5rem;list-style:none;}
+.nav-menu a{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(254,254,254,.65);text-decoration:none;transition:color .2s;position:relative;}
+.nav-menu a::after{content:'';position:absolute;bottom:-3px;left:0;right:100%;height:1px;background:var(--gold);transition:right .25s ease;}
+.nav-menu a:hover{color:var(--white);}
+.nav-menu a:hover::after,.nav-menu a.active::after{right:0;}
+.nav-menu a.active{color:var(--gold);}
+.nav-pill{background:var(--gold);color:var(--forest)!important;padding:7px 20px;border-radius:100px;font-weight:500!important;letter-spacing:.1em!important;}
+.nav-pill::after{display:none!important;}
+.nav-pill:hover{background:var(--amber)!important;}
+/* Hamburger */
+.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none;}
+.nav-burger span{display:block;width:22px;height:2px;background:var(--white);transition:all .3s;}
+.nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-burger.open span:nth-child(2){opacity:0;}
+.nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;z-index:599;background:rgba(10,10,10,.98);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,168,76,.2);padding:1.5rem 5vw 2rem;flex-direction:column;gap:0;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(254,254,254,.7);text-decoration:none;padding:1rem 0;border-bottom:1px solid rgba(254,254,254,.07);transition:color .2s;}
+.mobile-menu a:last-child{border-bottom:none;color:var(--gold);margin-top:.5rem;}
+.mobile-menu a:hover{color:var(--white);}
+
+/* SECTION NAV (sticky tabs) */
+#section-nav{position:sticky;top:60px;z-index:500;background:rgba(10,10,10,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,.12);display:flex;align-items:center;gap:0;padding:0 5vw;overflow-x:auto;scrollbar-width:none;transform:translateY(-100%);opacity:0;transition:transform .35s ease,opacity .35s ease;pointer-events:none;}
+#section-nav.visible{transform:translateY(0);opacity:1;pointer-events:all;}
+#section-nav::-webkit-scrollbar{display:none;}
+.snav-item{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(254,254,254,.45);text-decoration:none;padding:14px 20px;white-space:nowrap;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;flex-shrink:0;}
+.snav-item:hover{color:var(--white);}
+.snav-item.here{color:var(--gold);border-bottom-color:var(--gold);}
+
+/* HERO */
+#hero{position:relative;height:100vh;min-height:640px;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:url('esa-images/hero-bg.jpg') center 35%/cover no-repeat;animation:kZoom 18s ease-in-out infinite alternate;will-change:transform;}
+@keyframes kZoom{from{transform:scale(1)}to{transform:scale(1.08) translate(-1%,.5%)}}
+.hero-vignette{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 30% 60%,transparent 30%,rgba(10,10,10,.6) 100%),linear-gradient(180deg,rgba(10,10,10,.25) 0%,rgba(10,10,10,.05) 40%,rgba(10,10,10,.75) 80%,rgba(10,10,10,1) 100%);}
+.hero-grain{position:absolute;inset:0;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none;}
+.hero-content{position:relative;z-index:2;padding:0 10vw;max-width:1100px;}
+.hero-kicker{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:1.8rem;opacity:0;animation:fadeUp .9s .3s ease forwards;}
+.hero-kicker-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;}
+.hero-h1{font-family:var(--serif);font-size:clamp(3.5rem,8vw,9rem);font-weight:900;line-height:.9;letter-spacing:-.03em;color:var(--white);margin-bottom:1.8rem;opacity:0;animation:fadeUp 1s .5s ease forwards;}
+.hero-h1 .italic{font-style:italic;color:var(--gold);}
+.hero-h1 .outline{-webkit-text-stroke:1.5px rgba(254,254,254,.35);color:transparent;}
+.hero-sub{font-size:17px;font-weight:300;color:rgba(254,254,254,.72);max-width:520px;line-height:1.75;margin-bottom:2.8rem;opacity:0;animation:fadeUp 1s .7s ease forwards;}
+.hero-ctas{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;opacity:0;animation:fadeUp 1s .9s ease forwards;}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);opacity:0;animation:fadeUp 1s 1.3s ease forwards,pulse 2s 2.3s ease-in-out infinite;z-index:2;}
+.hero-scroll-line{width:1px;height:40px;background:linear-gradient(var(--gold),transparent);animation:scrollLine 2s ease-in-out infinite;}
+@keyframes scrollLine{0%,100%{opacity:.4;transform:scaleY(1)}50%{opacity:1;transform:scaleY(.6)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+
+/* BUTTONS */
+.btn-gold{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--forest);padding:14px 32px;font-family:var(--mono);font-size:12px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;font-weight:500;transition:all .25s;border:1.5px solid var(--gold);}
+.btn-gold:hover{background:transparent;color:var(--gold);}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;color:rgba(254,254,254,.8);padding:14px 32px;font-family:var(--mono);font-size:12px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(254,254,254,.25);transition:all .25s;}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+
+/* TICKER */
+.ticker-wrap{background:var(--gold);padding:11px 0;overflow:hidden;white-space:nowrap;}
+.ticker-inner{display:inline-flex;animation:ticker 30s linear infinite;}
+.ticker-inner:hover{animation-play-state:paused;}
+.ticker-item{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--forest);font-weight:500;padding:0 2.5rem;}
+.ticker-sep{color:var(--forest);opacity:.4;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* NUMBERS */
+#numbers{background:var(--forest);padding:4.5rem 10vw;display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(201,168,76,.2);}
+.num-item{padding:2rem 1.5rem;border-right:1px solid rgba(201,168,76,.15);text-align:center;}
+.num-item:last-child{border-right:none;}
+.num-val{font-family:var(--serif);font-size:clamp(2.8rem,4vw,4.5rem);font-weight:900;color:var(--gold);line-height:1;display:block;margin-bottom:6px;}
+.num-label{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(254,254,254,.5);}
+
+/* VISION SECTION */
+#vision{background:var(--ink);padding:9rem 10vw;display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center;}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;}
+.eyebrow::before{content:'';width:32px;height:1px;background:var(--gold);}
+.section-h{font-family:var(--serif);font-size:clamp(2.2rem,4vw,4rem);font-weight:700;line-height:1.05;color:var(--white);margin-bottom:2rem;}
+.section-h em{font-style:italic;color:var(--gold);}
+.body-text{font-size:16px;font-weight:300;color:rgba(254,254,254,.65);line-height:1.9;margin-bottom:2.5rem;}
+.pillars{display:flex;flex-direction:column;}
+.pillar{display:flex;align-items:flex-start;gap:1.5rem;padding:1.3rem 0;border-bottom:1px solid rgba(254,254,254,.07);}
+.pillar:last-child{border-bottom:none;}
+.pillar-num{font-family:var(--mono);font-size:11px;color:var(--gold);min-width:24px;margin-top:3px;}
+.pillar-info strong{display:block;font-size:14px;font-weight:500;color:var(--white);margin-bottom:3px;}
+.pillar-info span{font-size:13px;color:rgba(254,254,254,.5);font-weight:300;}
+.vision-right{position:relative;}
+.vision-img-frame{position:absolute;top:-14px;left:-14px;right:14px;bottom:14px;border:1px solid rgba(201,168,76,.25);pointer-events:none;}
+.vision-img-wrap{position:relative;z-index:1;}
+.vision-img-wrap img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:brightness(.9) contrast(1.05);}
+.vision-caption{position:absolute;bottom:-3rem;right:0;font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--ash);text-transform:uppercase;}
+
+/* CAMPUS */
+#campus{background:var(--parchment);padding:9rem 10vw;}
+#campus .eyebrow{color:var(--forest);}
+#campus .eyebrow::before{background:var(--forest);}
+#campus .section-h{color:var(--forest);}
+#campus .section-h em{color:var(--canopy);}
+.campus-lead{font-size:17px;font-weight:300;color:rgba(13,74,31,.7);line-height:1.8;max-width:640px;margin-bottom:2.5rem;}
+.campus-photo{width:100%;aspect-ratio:16/7;object-fit:cover;display:block;margin-bottom:3rem;filter:brightness(1.02) saturate(1.05);}
+.masterplan-wrap{position:relative;overflow:hidden;margin-bottom:1rem;border:1px solid rgba(13,74,31,.15);}
+.masterplan-wrap img{width:100%;display:block;transition:transform .8s ease;filter:brightness(1.02) saturate(1.05);}
+.masterplan-wrap:hover img{transform:scale(1.03);}
+.masterplan-tag{position:absolute;top:1.5rem;left:1.5rem;background:var(--forest);color:var(--gold);padding:6px 16px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;}
+.facilities{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid rgba(13,74,31,.15);margin-top:3rem;}
+.facility{padding:1.8rem 1rem;border-right:1px solid rgba(13,74,31,.1);transition:background .2s;}
+.facility:last-child{border-right:none;}
+.facility:hover{background:rgba(13,74,31,.05);}
+.fac-icon{font-size:1.5rem;display:block;margin-bottom:.7rem;}
+.fac-name{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--forest);font-weight:500;margin-bottom:4px;}
+.fac-desc{font-size:12px;color:rgba(13,74,31,.6);font-weight:300;line-height:1.5;}
+
+/* PHOTO STRIP */
+.photo-strip{display:grid;grid-template-columns:1.8fr 1fr 1fr;grid-template-rows:300px;gap:3px;}
+.photo-cell{position:relative;overflow:hidden;}
+.photo-cell img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease;display:block;}
+.photo-cell:hover img{transform:scale(1.07);}
+.photo-cell::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(0,0,0,.5));pointer-events:none;}
+
+/* INVESTMENT */
+#investment{background:var(--ink);padding:9rem 10vw;position:relative;overflow:hidden;}
+.inv-watermark{position:absolute;bottom:-.2em;right:-.02em;font-family:var(--serif);font-size:28vw;font-weight:900;line-height:1;color:rgba(201,168,76,.03);pointer-events:none;user-select:none;letter-spacing:-.04em;}
+.inv-header{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:end;margin-bottom:4.5rem;}
+.inv-intro{font-size:16px;font-weight:300;color:rgba(254,254,254,.6);line-height:1.9;padding-top:3rem;}
+.inv-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:4rem;background:rgba(201,168,76,.12);}
+.inv-card{background:var(--forest);padding:2.8rem 2.2rem;position:relative;overflow:hidden;transition:background .3s;}
+.inv-card:hover{background:var(--canopy);}
+.inv-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);}
+.inv-val{font-family:var(--serif);font-size:clamp(2.4rem,3.5vw,3.8rem);font-weight:900;color:var(--gold);line-height:1;display:block;margin-bottom:.5rem;}
+.inv-unit{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(254,254,254,.45);display:block;margin-bottom:1rem;}
+.inv-desc{font-size:14px;color:rgba(254,254,254,.7);font-weight:300;line-height:1.6;}
+.streams-label{font-family:var(--mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;}
+.streams{display:flex;gap:2px;margin-bottom:4rem;flex-wrap:wrap;}
+.stream-chip{display:flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid rgba(201,168,76,.2);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(254,254,254,.65);transition:all .2s;}
+.stream-chip:hover{border-color:var(--gold);color:var(--gold);}
+.inv-cta-wrap{text-align:center;padding-top:1rem;}
+.inv-cta-note{font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--ash);margin-top:1rem;}
+
+/* SCOUTS */
+#scouts{background:var(--forest);padding:9rem 10vw;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.scouts-img-wrap{position:relative;}
+.scouts-img-wrap img{width:100%;aspect-ratio:16/11;object-fit:cover;display:block;filter:brightness(.88);}
+.scouts-badge{position:absolute;top:-1.8rem;right:-1.8rem;width:110px;height:110px;background:var(--gold);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif);z-index:2;}
+.scouts-badge-val{font-size:1.8rem;font-weight:900;color:var(--forest);line-height:1;}
+.scouts-badge-lbl{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);text-align:center;}
+.scouts-eyebrow{color:var(--amber)!important;}
+.scouts-eyebrow::before{background:var(--amber)!important;}
+.scouts-h{color:var(--white);}
+.scouts-h em{color:var(--amber);}
+.scouts-body{color:rgba(254,254,254,.68);font-size:16px;font-weight:300;line-height:1.85;margin-bottom:2rem;}
+.scouts-list{display:flex;flex-direction:column;gap:10px;margin-bottom:2.5rem;}
+.scout-point{display:flex;align-items:flex-start;gap:14px;font-size:14px;color:rgba(254,254,254,.78);font-weight:300;line-height:1.5;}
+.scout-point::before{content:'';width:20px;height:1px;background:var(--amber);margin-top:.55em;flex-shrink:0;}
+.btn-amber{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--amber);padding:13px 30px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--amber);transition:all .25s;}
+.btn-amber:hover{background:var(--amber);color:var(--forest);}
+
+/* CONTACT */
+#contact{background:var(--parchment);padding:9rem 10vw;display:grid;grid-template-columns:1fr 1.3fr;gap:6rem;align-items:start;}
+.contact-left .eyebrow{color:var(--forest);}
+.contact-left .eyebrow::before{background:var(--forest);}
+.contact-left .section-h{color:var(--forest);}
+.contact-left .section-h em{color:var(--canopy);font-style:italic;}
+.contact-body{font-size:16px;font-weight:300;color:rgba(13,74,31,.65);line-height:1.85;margin-bottom:2.5rem;}
+.contact-meta{display:flex;flex-direction:column;gap:1rem;}
+.meta-row{display:flex;gap:16px;align-items:baseline;}
+.meta-key{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--forest);min-width:72px;opacity:.6;}
+.meta-val{font-size:14px;color:var(--forest);font-weight:400;}
+.form{display:flex;flex-direction:column;gap:1.4rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(13,74,31,.5);}
+.field input,.field select,.field textarea{background:var(--white);border:1px solid rgba(13,74,31,.15);padding:13px 15px;font-family:var(--sans);font-size:14px;font-weight:300;color:var(--forest);outline:none;transition:border-color .2s,box-shadow .2s;width:100%;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(13,74,31,.08);}
+.field textarea{height:110px;resize:none;}
+.form-btn{background:var(--forest);color:var(--gold);border:1.5px solid var(--forest);cursor:pointer;padding:15px 40px;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:all .25s;align-self:flex-start;}
+.form-btn:hover{background:transparent;color:var(--forest);}
+.form-btn.sent{background:var(--moss);color:var(--white);border-color:var(--moss);}
+
+/* FOOTER */
+footer{background:var(--ink);padding:3rem 10vw;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(201,168,76,.15);flex-wrap:wrap;gap:1.5rem;}
+.footer-brand{font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--white);}
+.footer-brand span{color:var(--gold);}
+.footer-mid{font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--ash);text-align:center;line-height:1.8;}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ash);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:var(--gold);}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s ease;}
+.rv.in{opacity:1;transform:none;}
+.rv.d1{transition-delay:.1s;}.rv.d2{transition-delay:.2s;}.rv.d3{transition-delay:.3s;}.rv.d4{transition-delay:.45s;}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  body{cursor:auto;}
+  .nav-menu{display:none;}
+  .nav-burger{display:flex;}
+  #section-nav{top:60px;}
+  .snav-item{font-size:9px;padding:12px 14px;}
+  #vision,#scouts,#contact{grid-template-columns:1fr;gap:3rem;}
+  #numbers{grid-template-columns:1fr 1fr;}
+  .facilities{grid-template-columns:repeat(3,1fr);}
+  .inv-cards{grid-template-columns:1fr;}
+  .inv-header{grid-template-columns:1fr;gap:2rem;}
+  .photo-strip{grid-template-columns:1fr;grid-template-rows:auto;}
+  .photo-cell{height:220px;}
+  #vision,#campus,#investment,#scouts,#contact{padding:5rem 6vw;}
+  footer{flex-direction:column;text-align:center;padding:2rem 6vw;}
+  .scouts-badge{display:none;}
+  .vision-caption{display:none;}
+  .hero-content{padding:0 6vw;}
+  .hero-sub{font-size:15px;}
+  .campus-photo{aspect-ratio:16/9;}
+}
+@media(max-width:480px){
+  #numbers{grid-template-columns:1fr 1fr;}
+  .num-item{padding:1.5rem 1rem;}
+  .facilities{grid-template-columns:repeat(2,1fr);}
+  .streams{gap:4px;}
+  .stream-chip{font-size:10px;padding:8px 12px;}
+  .form-row{grid-template-columns:1fr;}
+  .hero-h1{font-size:clamp(3rem,13vw,5rem);}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curR"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-crest">⚽</div>
+    <div class="nav-name">Elite Soccer Academy<small>Zambia</small></div>
+  </a>
+  <ul class="nav-menu">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="vision.html">Our Vision</a></li>
+    <li><a href="invest.html" class="nav-pill">Contact &amp; Invest</a></li>
+  </ul>
+  <button class="nav-burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="vision.html">Our Vision</a>
+  <a href="invest.html">Contact &amp; Invest</a>
+</div>
+
+<!-- SECTION NAV (appears after hero) -->
+<div id="section-nav">
+  <a href="#vision"    class="snav-item" data-sec="vision">The Vision</a>
+  <a href="#campus"    class="snav-item" data-sec="campus">The Campus</a>
+  <a href="#investment" class="snav-item" data-sec="investment">Invest</a>
+  <a href="#scouts"    class="snav-item" data-sec="scouts">Clubs &amp; Scouts</a>
+  <a href="#contact"   class="snav-item" data-sec="contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <div class="hero-kicker"><div class="hero-kicker-dot"></div>Lusaka, Zambia &nbsp;·&nbsp; Lusaka Expansion Corridor</div>
+    <h1 class="hero-h1">Where<br/><span class="italic">Champions</span><br/><span class="outline">Are Forged</span></h1>
+    <p class="hero-sub">A world-class 50-hectare football academy being built in Lusaka's high-growth corridor, uniting elite training, education, and community impact to produce Africa's next generation of global talent.</p>
+    <div class="hero-ctas">
+      <a href="invest.html" class="btn-gold">Investment Opportunity →</a>
+      <a href="vision.html" class="btn-ghost">Explore the Vision</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><div class="hero-scroll-line"></div></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item">Elite Football Training <span class="ticker-sep">✦</span></span><span class="ticker-item">50 Hectares <span class="ticker-sep">✦</span></span><span class="ticker-item">Lusaka, Zambia <span class="ticker-sep">✦</span></span><span class="ticker-item">Youth Ages 8–21 <span class="ticker-sep">✦</span></span><span class="ticker-item">FIFA-Standard Facilities <span class="ticker-sep">✦</span></span><span class="ticker-item">Investment Opportunity <span class="ticker-sep">✦</span></span><span class="ticker-item">Southern Africa's Premier Academy <span class="ticker-sep">✦</span></span><span class="ticker-item">Elite Football Training <span class="ticker-sep">✦</span></span><span class="ticker-item">50 Hectares <span class="ticker-sep">✦</span></span><span class="ticker-item">Lusaka, Zambia <span class="ticker-sep">✦</span></span><span class="ticker-item">Youth Ages 8–21 <span class="ticker-sep">✦</span></span><span class="ticker-item">FIFA-Standard Facilities <span class="ticker-sep">✦</span></span><span class="ticker-item">Investment Opportunity <span class="ticker-sep">✦</span></span><span class="ticker-item">Southern Africa's Premier Academy <span class="ticker-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- NUMBERS -->
+<div id="numbers">
+  <div class="num-item rv"><span class="num-val">50</span><span class="num-label">Hectares of Campus</span></div>
+  <div class="num-item rv d1"><span class="num-val">8–21</span><span class="num-label">Age Range Served</span></div>
+  <div class="num-item rv d2"><span class="num-val">$10M</span><span class="num-label">Capital Target (USD)</span></div>
+  <div class="num-item rv d3"><span class="num-val">3–5yr</span><span class="num-label">Break-Even Horizon</span></div>
+</div>
+
+<!-- VISION -->
+<section id="vision">
+  <div class="vision-left">
+    <div class="eyebrow rv">The Vision</div>
+    <h2 class="section-h rv d1">More than<br/>a football<br/><em>academy.</em></h2>
+    <p class="body-text rv d2">Southern Africa is home to one of the world's largest untapped pools of football talent. Zambia — AFCON 2012 Champions — has a proud heritage and no world-class elite training infrastructure. Elite Soccer Academy Zambia closes that gap. We are building a transformational institution that takes youth from grassroots to the global stage, while delivering lasting social and economic impact across the region.</p>
+    <div class="pillars rv d3">
+      <div class="pillar"><span class="pillar-num">01</span><div class="pillar-info"><strong>Elite Football Development</strong><span>FIFA-standard facilities and professional methodology, aligned with international standards</span></div></div>
+      <div class="pillar"><span class="pillar-num">02</span><div class="pillar-info"><strong>Integrated Academic Programme</strong><span>Education and life skills developed alongside athletic excellence, ages 8–21</span></div></div>
+      <div class="pillar"><span class="pillar-num">03</span><div class="pillar-info"><strong>Community &amp; Economic Impact</strong><span>Job creation, youth empowerment and long-term regional development</span></div></div>
+    </div>
+  </div>
+  <div class="vision-right rv d2">
+    <div class="vision-img-frame"></div>
+    <div class="vision-img-wrap">
+      <img src="esa-images/pitch-aerial.jpg" alt="Football pitches aerial view" loading="lazy"/>
+    </div>
+    <div class="vision-caption">Elite Training — Youth Development Programme</div>
+  </div>
+</section>
+
+<!-- CAMPUS -->
+<section id="campus">
+  <div class="eyebrow rv">The Campus</div>
+  <h2 class="section-h rv d1">A complete centre<br/>of <em>excellence.</em></h2>
+  <p class="campus-lead rv d2">Strategically positioned in Lusaka's expansion corridor, minutes from Kenneth Kaunda International Airport, the 50-hectare site is designed as a complete centre of excellence with every facility required for elite athlete development.</p>
+  <img class="campus-photo rv" src="esa-images/campus-aerial.jpg" alt="Football training complex aerial view" loading="lazy"/>
+  <div class="facilities rv">
+    <div class="facility"><span class="fac-icon">⚽</span><div class="fac-name">FIFA Pitches</div><div class="fac-desc">Natural &amp; artificial turf to international spec</div></div>
+    <div class="facility"><span class="fac-icon">🏟️</span><div class="fac-name">Mini Stadium</div><div class="fac-desc">1,500–3,000 seat venue for tournaments</div></div>
+    <div class="facility"><span class="fac-icon">🏠</span><div class="fac-name">Boarding</div><div class="fac-desc">Residential campus, ages 8–21</div></div>
+    <div class="facility"><span class="fac-icon">💪</span><div class="fac-name">Performance Hub</div><div class="fac-desc">Gym, sports science &amp; medical support</div></div>
+    <div class="facility"><span class="fac-icon">📚</span><div class="fac-name">Education</div><div class="fac-desc">Classrooms &amp; life skills development</div></div>
+    <div class="facility"><span class="fac-icon">🏢</span><div class="fac-name">Staff Village</div><div class="fac-desc">On-site housing &amp; administration</div></div>
+  </div>
+</section>
+
+<!-- PHOTO STRIP -->
+<div class="photo-strip">
+  <div class="photo-cell"><img src="esa-images/img3.jpg" alt="Academy grounds" loading="lazy"/></div>
+  <div class="photo-cell"><img src="esa-images/img4.jpg" alt="Training in action" loading="lazy"/></div>
+  <div class="photo-cell"><img src="esa-images/img5.jpg" alt="Youth development" loading="lazy"/></div>
+</div>
+
+<!-- INVESTMENT -->
+<section id="investment">
+  <div class="inv-watermark">$10M</div>
+  <div class="inv-header">
+    <div>
+      <div class="eyebrow rv">Investment Opportunity</div>
+      <h2 class="section-h rv d1">Smart capital.<br/><em>Lasting returns.</em></h2>
+    </div>
+    <p class="inv-intro rv d2">Elite Soccer Academy Zambia is a scalable, revenue-generating enterprise in one of Southern Africa's fastest-growing urban corridors. Multiple income streams and a clear break-even pathway offer investors both financial returns and measurable social impact.</p>
+  </div>
+  <div class="inv-cards rv">
+    <div class="inv-card"><span class="inv-val">$3.5M–10M</span><span class="inv-unit">USD — Total Capital Requirement</span><span class="inv-desc">Full campus development including all facilities, infrastructure, and operational setup</span></div>
+    <div class="inv-card"><span class="inv-val">3–5 Yrs</span><span class="inv-unit">Projected Break-Even Horizon</span><span class="inv-desc">Based on conservative student intake and tuition fee assumptions for the Zambian market</span></div>
+    <div class="inv-card"><span class="inv-val">High</span><span class="inv-unit">Long-Term Upside</span><span class="inv-desc">Player transfers, international training programmes, and regional tournament revenues</span></div>
+  </div>
+  <div class="streams-label rv">Revenue Streams</div>
+  <div class="streams rv">
+    <div class="stream-chip"><span>💰</span> Tuition &amp; Boarding</div>
+    <div class="stream-chip"><span>🤝</span> Sponsorships &amp; Partnerships</div>
+    <div class="stream-chip"><span>🏆</span> Events &amp; Tournaments</div>
+    <div class="stream-chip"><span>✈️</span> International Training Camps</div>
+    <div class="stream-chip"><span>⭐</span> Player Transfers</div>
+  </div>
+  <div class="inv-cta-wrap rv">
+    <a href="invest.html" class="btn-gold">Partner With Us →</a>
+    <p class="inv-cta-note">Full pitch deck and financial overview available on request</p>
+  </div>
+</section>
+
+<!-- SCOUTS -->
+<section id="scouts">
+  <div class="scouts-img-wrap rv">
+    <img src="esa-images/scouts-photo.jpg" alt="African football talent" loading="lazy"/>
+    <div class="scouts-badge"><span class="scouts-badge-val">8–21</span><span class="scouts-badge-lbl">Age Range</span></div>
+  </div>
+  <div class="rv d2">
+    <div class="eyebrow scouts-eyebrow">For Clubs &amp; Scouts</div>
+    <h2 class="section-h scouts-h">Your gateway into<br/><em>African talent.</em></h2>
+    <p class="scouts-body">Zambia and the wider Southern African region represent one of the most underserved talent pools in world football. We are building the infrastructure for international clubs and scouts to identify, develop, and recruit the next generation of African players through a structured, transparent, and professionally managed pathway.</p>
+    <div class="scouts-list">
+      <div class="scout-point">Structured development pathways from age 8 through to professional readiness</div>
+      <div class="scout-point">Transparent player performance tracking and data</div>
+      <div class="scout-point">Direct airport access — Kenneth Kaunda International, minutes away</div>
+      <div class="scout-point">Partnership framework for trial programmes and transfer agreements</div>
+      <div class="scout-point">Development aligned with FIFA player standards</div>
+    </div>
+    <a href="invest.html" class="btn-amber">Register Your Club's Interest →</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left rv">
+    <div class="eyebrow">Get In Touch</div>
+    <h2 class="section-h">Ready to<br/><em>partner with us?</em></h2>
+    <p class="contact-body">Whether you are an investor, a development finance institution, a football club, or a strategic partner — we want to hear from you. Complete the form and our team will respond within 48 hours.</p>
+    <div class="contact-meta">
+      <div class="meta-row"><span class="meta-key">Founder</span><span class="meta-val">Mrs. Ivy Mutale Ngoma</span></div>
+      <div class="meta-row"><span class="meta-key">Email</span><span class="meta-val">ivymutale@gmail.com</span></div>
+      <div class="meta-row"><span class="meta-key">Phone</span><span class="meta-val">+1 214-694-8992</span></div>
+      <div class="meta-row"><span class="meta-key">Location</span><span class="meta-val">Lusaka Expansion Corridor, Zambia</span></div>
+    </div>
+  </div>
+  <div class="form rv d2">
+    <div class="form-row">
+      <div class="field"><label>First Name</label><input type="text" placeholder="John"/></div>
+      <div class="field"><label>Last Name</label><input type="text" placeholder="Smith"/></div>
+    </div>
+    <div class="field"><label>Email Address</label><input type="email" placeholder="john@company.com"/></div>
+    <div class="field"><label>Organisation</label><input type="text" placeholder="Your company or club"/></div>
+    <div class="field"><label>I am interested as a…</label>
+      <select>
+        <option value="">Select your role</option>
+        <option>Investor / Funding Body</option>
+        <option>Football Club or Scout</option>
+        <option>Government / Institutional Partner</option>
+        <option>Development Finance Institution</option>
+        <option>Strategic Partner</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field"><label>Message</label><textarea placeholder="Tell us about your interest in the project…"></textarea></div>
+    <button class="form-btn" id="submitBtn" onclick="handleSubmit(event)">Send Enquiry →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Elite Soccer Academy <span>Zambia</span></div>
+  <div class="footer-mid">Lusaka Expansion Corridor, Zambia<br/>Concept Development Phase · 2026</div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="vision.html">Vision</a>
+    <a href="invest.html">Invest</a>
+  </div>
+</footer>
+
+<script>
+// Custom cursor (desktop only)
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+if(cur){
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+  setInterval(()=>{rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curR.style.left=rx+'px';curR.style.top=ry+'px';},16);
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';});
+    el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';});
+  });
+}
+
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50);
+});
+
+// Mobile menu
+const burger=document.getElementById('burger'),mob=document.getElementById('mobileMenu');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');mob.classList.toggle('open');});
+mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('open');mob.classList.remove('open');}));
+
+// Section nav — show after hero, highlight current section
+const sNav=document.getElementById('section-nav');
+const hero=document.getElementById('hero');
+const sections=['vision','campus','investment','scouts','contact'];
+const sNavItems=document.querySelectorAll('.snav-item');
+
+const updateSNav=()=>{
+  const heroBottom=hero.getBoundingClientRect().bottom;
+  if(heroBottom<80){sNav.classList.add('visible');}else{sNav.classList.remove('visible');}
+  let current='';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<160) current=id;
+  });
+  sNavItems.forEach(a=>{a.classList.toggle('here',a.dataset.sec===current);});
+};
+window.addEventListener('scroll',updateSNav,{passive:true});
+
+// Reveal
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:0.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// Form
+function handleSubmit(e){
+  e.preventDefault();
+  const btn=document.getElementById('submitBtn');
+  btn.textContent='✓ Enquiry Sent — We\'ll be in touch';
+  btn.classList.add('sent');btn.disabled=true;
+}
+</script>
+</body>
+</html>
